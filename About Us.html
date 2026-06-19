@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Chips Waya Waya</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color:#f5deb3;
+    color:#333;
+}
+
+/* HEADER */
+header{
+    background-color:#14532d;
+    padding:20px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:10px;
+    font-weight:bold;
+}
+
+/* MAIN */
+main{
+    padding:50px 20px;
+    text-align:center;
+}
+
+.about-container{
+    background:white;
+    max-width:1000px;
+    margin:auto;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+
+    /* animation */
+    opacity:0;
+    transform:translateY(30px);
+    transition:0.8s ease;
+}
+
+.about-container.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+h1{
+    color:darkred;
+}
+
+h2{
+    color:darkgreen;
+}
+
+p{
+    text-align:justify;
+    line-height:1.8;
+}
+
+/* SECTIONS */
+.mission,
+.vision{
+    background:#f0fff0;
+    padding:20px;
+    margin-top:20px;
+    border-left:6px solid darkgreen;
+    border-radius:10px;
+    text-align:left;
+    display:block;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 15px;
+    background:#14532d;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:green;
+}
+
+/* IMAGE */
+.about-image{
+    width:300px;
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+    margin-top:30px;
+    border:5px solid darkgreen;
+}
+
+footer{
+    background:#14532d;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<nav>
+<a href="home.html">Home</a>
+<a href="About Us.html">About Us</a>
+<a href="Gallery.html">Gallery</a>
+<a href="Products.html">Products</a>
+<a href="Contact.html">Contact</a>
+</nav>
+
+</header>
+
+<main>
+
+<div class="about-container" id="box">
+
+<h1>CHIPS WAYA WAYA</h1>
+<h2>The Home Of Tasty Food</h2>
+
+<p>
+Chips Waya Waya is a popular fast-food business established in 2018...
+</p>
+
+<p>
+Due to strong community support, it expanded into a permanent store in 2022.
+</p>
+
+<!-- BUTTON CONTROL -->
+<button onclick="toggleInfo()">Show/Hide Mission & Vision</button>
+
+<!-- MISSION -->
+<div class="mission" id="mission">
+<h3>Mission</h3>
+<p>
+To serve the community with authentic, flavourful Kota meals made with pride.
+</p>
+</div>
+
+<!-- VISION -->
+<div class="vision" id="vision">
+<h3>Vision</h3>
+<p>
+To become the most recognized fast-food brand in Alberton and beyond.
+</p>
+</div>
+
+<img src="Images/073334F6-7ECB-4FAC-95CD-A8E44C38F8E1.jpeg"
+class="about-image">
+
+</div>
+
+</main>
+
+<footer>
+&copy; ST10517088 | Chips Waya Waya
+</footer>
+
+<!-- INTERNAL JAVASCRIPT -->
+<script>
+
+// page animation
+window.onload = function(){
+    document.getElementById("box").classList.add("show");
+};
+
+// toggle mission & vision
+function toggleInfo(){
+
+    let mission = document.getElementById("mission");
+    let vision = document.getElementById("vision");
+
+    if(mission.style.display === "none"){
+        mission.style.display = "block";
+        vision.style.display = "block";
+    }else{
+        mission.style.display = "none";
+        vision.style.display = "none";
+    }
+}
+
+</script>
+
+</body>
+</html>

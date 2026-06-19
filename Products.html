@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chips Waya Waya</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial;
+    background:#f5deb3;
+}
+
+/* HEADER */
+header{
+    background:#14532d;
+    padding:20px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    margin:10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* PRODUCTS */
+main{
+    padding:30px;
+    text-align:center;
+}
+
+.price-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.price-card{
+    background:white;
+    padding:20px;
+    width:220px;
+    border-radius:10px;
+}
+
+button{
+    margin-top:10px;
+    padding:8px;
+    background:#14532d;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:green;
+}
+
+/* FLOAT CART BUTTON */
+#cart-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#14532d;
+    color:white;
+    padding:15px;
+    border-radius:50px;
+    cursor:pointer;
+}
+
+/* CART POPUP */
+#cart-popup{
+    position:fixed;
+    top:0;
+    right:-400px;
+    width:320px;
+    height:100%;
+    background:white;
+    box-shadow:-3px 0 10px rgba(0,0,0,0.3);
+    padding:20px;
+    transition:0.3s;
+    overflow-y:auto;
+}
+
+#cart-popup.active{
+    right:0;
+}
+
+.cart-item{
+    margin:10px 0;
+    border-bottom:1px solid #ddd;
+    padding-bottom:10px;
+}
+
+.small-btn{
+    padding:3px 8px;
+    margin:2px;
+    font-size:12px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<nav>
+<a href="#">Home</a>
+<a href="#">Products</a>
+</nav>
+</header>
+
+<main>
+
+<h1>Chips Waya Waya Menu</h1>
+
+<div class="price-container">
+
+<div class="price-card">
+<h3>Kota</h3>
+<p>R25</p>
+<button onclick="addToCart('Kota',25)">Add</button>
+</div>
+
+<div class="price-card">
+<h3>Chips & Chillies</h3>
+<p>R35</p>
+<button onclick="addToCart('Chips & Chillies',35)">Add</button>
+</div>
+
+<div class="price-card">
+<h3>Small Chips</h3>
+<p>R20</p>
+<button onclick="addToCart('Small Chips',20)">Add</button>
+</div>
+
+<div class="price-card">
+<h3>Large Chips</h3>
+<p>R40</p>
+<button onclick="addToCart('Large Chips',40)">Add</button>
+</div>
+
+</div>
+
+</main>
+
+<!-- FLOAT CART BUTTON -->
+<div id="cart-btn" onclick="toggleCart()">
+🛒 Cart (<span id="cart-count">0</span>)
+</div>
+
+<!-- CART POPUP -->
+<div id="cart-popup">
+
+<h2>Your Order</h2>
+
+<div id="cart-items"></div>
+
+<h3>Delivery: R10</h3>
+<h2>Total: R<span id="total">0</span></h2>
+
+<button onclick="checkout()">Checkout</button>
+<button onclick="sendWhatsApp()">WhatsApp Order</button>
+<button onclick="toggleCart()">Close</button>
+
+</div>
+
+<script>
+
+let cart = [];
+
+function addToCart(item, price){
+    let found = cart.find(p => p.item === item);
+
+    if(found){
+        found.qty++;
+    }else{
+        cart.push({item, price, qty:1});
+    }
+
+    updateCart();
+}
+
+function removeItem(index){
+    cart.splice(index,1);
+    updateCart();
+}
+
+function increase(index){
+    cart[index].qty++;
+    updateCart();
+}
+
+function decrease(index){
+    cart[index].qty--;
+    if(cart[index].qty <= 0){
+        cart.splice(index,1);
+    }
+    updateCart();
+}
+
+function updateCart(){
+
+    let cartItems = document.getElementById("cart-items");
+    let totalEl = document.getElementById("total");
+    let countEl = document.getElementById("cart-count");
+
+    cartItems.innerHTML = "";
+
+    let total = 10; // delivery fee
+    let count = 0;
+
+    cart.forEach((p,index)=>{
+        let itemTotal = p.price * p.qty;
+        total += itemTotal;
+        count += p.qty;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <b>${p.item}</b><br>
+                R${p.price} x ${p.qty} = R${itemTotal}<br>
+
+                <button class="small-btn" onclick="decrease(${index})">-</button>
+                <button class="small-btn" onclick="increase(${index})">+</button>
+                <button class="small-btn" onclick="removeItem(${index})">X</button>
+            </div>
+        `;
+    });
+
+    totalEl.textContent = total;
+    countEl.textContent = count;
+}
+
+function toggleCart(){
+    document.getElementById("cart-popup").classList.toggle("active");
+}
+
+function checkout(){
+    alert("Order placed!");
+    cart = [];
+    updateCart();
+}
+
+function sendWhatsApp(){
+
+    if(cart.length === 0){
+        alert("Cart empty");
+        return;
+    }
+
+    let msg = "Hello, I want to order:%0A";
+
+    let total = 10;
+
+    cart.forEach(p=>{
+        let itemTotal = p.price * p.qty;
+        total += itemTotal;
+        msg += `${p.item} x${p.qty} = R${itemTotal}%0A`;
+    });
+
+    msg += `%0ADelivery: R10%0ATotal: R${total}`;
+
+    let phone = "0785022450"; // CHANGE THIS
+
+    window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
+}
+
+</script>
+
+</body>
+</html>
